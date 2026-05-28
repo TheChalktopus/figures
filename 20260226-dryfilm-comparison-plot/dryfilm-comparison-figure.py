@@ -29,11 +29,11 @@ plt.rcParams['xtick.labelsize'] = 18 # Legend
 
 plt.rcParams['ytick.labelsize'] = 18 # Legend
 uncoated = np.loadtxt("./uncoated-fluorescence.csv", skiprows=1, delimiter = ",")
-uncoated[:,1] = my_normalize(uncoated[:, 1])*0.7
+uncoated[:,1] = my_normalize(uncoated[:, 1])*0.7-0.25
 uncoated[:, 0] = (uncoated[:, 0]-uncoated[0,0])*1000
 x, y = get_data("./1903-1910_avg.csv", True, 2000)
 x = np.array(x[start:len(x) + end])-x[start]
-y = (my_normalize(y)-0.1)*1.1
+y = (my_normalize(y)-0.1)*1.1 +  0.25
 y = y[start:len(y) + end]
 plt.figure(figsize=(8, 6))
 plt.plot(uncoated[:,0], uncoated[:,1], marker='o', linestyle='-', label = "Uncoated", color = (255/255, 158/255, 27/255))
@@ -46,7 +46,7 @@ plt.title("Fluorescence decay in coated and uncoated cell", fontsize = 24)
 
 
 # Save the plot as a PNG file
-output_path= "dryfilm-comparison.pdf"
+output_path= "dryfilm-comparison-offset.pdf"
 plt.savefig(output_path)
 plt.show()
 
